@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>音声評価実験</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="instruction-screen" class="container">
+    <h2>実験の説明</h2>
+
+    <div class="instruction-layout">
+      <div class="experiment-flow">
+        <div class="flow-item">
+          <div class="flow-icon">🎧</div>
+          <div class="flow-label">ヘッドホン装着チェック</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-item">
+          <div class="flow-icon">▶️</div>
+          <div class="flow-label">テスト音声によるデモ</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-item">
+          <div class="flow-icon">🔊</div>
+          <div class="flow-label">本実験<br>(40音声 × 11項目)</div>
+        </div>
+      </div>
+
+      <div class="instruction-summary">
+        <ul>
+          <li><b>音声は自動再生</b>され、<b>再生後10秒休止</b>します。</li>
+          <li>評価項目は<b>11項目</b>、音声は<b>40種類</b>です。</li>
+          <li><b>項目順は音声ごとに異なります。</b></li>
+          <li>各音声の評価が終わると<b>「次へ進むボタン」</b>が有効になります。</li>
+          <li><b>イニシャル・年齢・性別</b>を入力して「開始」を押してください。</li>
+        </ul>
+
+        <div id="participant-info" class="participant-box">
+          <div class="input-field">
+            <label for="participant-initial">イニシャル：</label>
+            <input type="text" id="participant-initial" placeholder="例：R.K." required>
+          </div>
+
+          <div class="input-field">
+            <label for="participant-age">年齢：</label>
+            <input type="number" id="participant-age" min="10" max="120" placeholder="例：23" required>
+          </div>
+
+          <div class="input-field">
+            <label>性別：</label>
+            <div class="gender-buttons">
+              <button type="button" id="male-btn">男性</button>
+              <button type="button" id="female-btn">女性</button>
+            </div>
+          </div>
+
+          <button type="button" id="start-btn" disabled>開始</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="volume-check-screen" class="container" style="display:none;">
+    <h2 style="color:#00bfff; margin-bottom:20px;">🎧 音量確認</h2>
+
+    <div class="instruction-box" style="max-width: 800px; margin: 0 auto; text-align:left; background-color:#2b2b2b; color:#f0f0f0; border-radius:12px; padding:25px; line-height:1.8; box-shadow:0 0 15px rgba(0,191,255,0.5), 0 0 30px rgba(0,191,255,0.3); border:2px solid #00bfff67;">
+      <h3 style="color:#ffffff; margin-top:0;">🔊 音量の調整</h3>
+      <p>
+        実験を始める前に、適切な音量に設定されているかを確認します。<br>
+        下の再生ボタンを押して音声を聞き、<b>音声の指示に従ってください</b>。
+      </p>
+    </div>
+
+    <div style="margin-top: 30px; display: flex; justify-content: center;">
+      <audio id="volume-check-audio" controls src="test_audio/vol_test.wav" style="width: 300px;"></audio>
+    </div>
+
+    <button type="button" id="volume-check-ok-btn" style="background-color:#00bfff; color:white; border:none; border-radius:8px; padding:12px 30px; font-size:16px; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.3); transition:background-color 0.2s; display:block; margin:40px auto 0 auto;">
+      音量確認完了・次へ
+    </button>
+  </div>
+  <div id="test-screen" class="container" style="display:none;">
+    <h2>テスト音声</h2>
+    <div id="audio-section">
+      <audio id="test-audio" controls></audio>
+    </div>
+    <form id="test-form" class="evaluation-form"></form>
+
+    <div id="test-decision-buttons" style="display:none; margin-top: 20px;">
+      <button type="button" id="test-review-btn" class="secondary-btn">回答をし直す</button>
+      <button type="button" id="test-next-btn">本実験を開始</button>
+    </div>
+
+    <div id="test-review-mode-container" style="display:none;">
+      <h3>修正したい項目を選んでください：</h3>
+      <div id="test-item-selection-area" class="item-selection-grid"></div>
+
+      <button type="button" id="test-cancel-mode-btn" class="cancel-mode-btn">修正をやめて戻る</button>
+      <div id="test-review-controls" style="display: none;">
+        <button type="button" id="test-cancel-review-item-btn" class="cancel-btn" style="display:none;">キャンセル</button>
+        
+        <button type="button" id="test-confirm-review-btn" disabled>この項目の修正を確定</button>
+        <button type="button" id="test-back-to-selection-btn" style="display:none;">別の項目を修正</button>
+        <button type="button" id="test-finish-review-btn" style="display:none;">修正を完了し次の音声へ</button>
+      </div>
+    </div>
+    </div>
+
+  <div id="experiment-screen" class="container" style="display:none;">
+    <h2 id="audio-label">No.1</h2>
+    <div id="audio-section">
+      <audio id="audio-player" controls></audio>
+    </div>
+    <form id="evaluation-form" class="evaluation-form"></form>
+
+    <div id="decision-buttons" style="display:none; margin-top: 20px;">
+      <button type="button" id="review-btn" class="secondary-btn">回答をし直す</button>
+      <button type="button" id="next-btn">次の音声の評価に移る</button>
+    </div>
+
+    <div id="review-mode-container" style="display:none;">
+      <h3>修正したい項目を選んでください：</h3>
+      <div id="item-selection-area" class="item-selection-grid"></div>
+      
+      <button type="button" id="cancel-mode-btn" class="cancel-mode-btn">修正をやめて戻る</button>
+      <div id="review-controls" style="display: none;">
+        <button type="button" id="cancel-review-item-btn" class="cancel-btn" style="display:none;">キャンセル</button>
+        
+        <button type="button" id="confirm-review-btn" disabled>この項目の修正を確定</button>
+        <button type="button" id="back-to-selection-btn" style="display:none;">別の項目を修正</button>
+        <button type="button" id="finish-review-btn" style="display:none;">修正を完了し次の音声へ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="end-screen" class="container" style="display:none;">
+    <h2>ご協力ありがとうございました！</h2>
+    <p>全ての音声評価が終了しました。結果は自動的にダウンロードされます。</p>
+    <button type="button" id="end-btn">終了</button>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
