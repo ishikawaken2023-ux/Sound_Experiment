@@ -1,0 +1,702 @@
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background: #000;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #333;
+  border-radius: 20px;
+  padding: 60px 30px; /*padding: 縦 横;*/
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.75);
+  box-sizing: border-box;
+}
+
+h2 {
+  color: #00bfff;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #ddd;
+  line-height: 1.6;
+}
+
+/* === ボタン共通 === */
+button {
+  background: #00bfff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0099cc;
+}
+
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+/* === オーディオエリア === */
+#audio-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px auto;
+}
+
+#audio-section audio {
+  width: 90%;
+  max-width: 750px;
+}
+
+/* === 評価フォーム === */
+.evaluation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #1a1a1a;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+/* 通常回答時、回答済みの項目（.locked）はクリック不可にする */
+.evaluation-form .item-block.locked {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.evaluation-form > div {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px 12px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #222;
+  transition: 0.2s;
+}
+
+.evaluation-form > div:hover {
+  border-color: #00bfff;
+  background: #292929;
+}
+
+/* === クイズ部分 === */
+.audio-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.audio-row audio {
+  width: 250px;
+}
+
+.quiz-options {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+#quiz-feedback {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #00bfff;
+}
+
+/* === 終了画面 === */
+#end-screen p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* === 説明画面デザイン === */
+.instruction-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+/* 左側のフローエリア（ネオン枠） */
+.experiment-flow {
+  flex: 1;
+  min-width: 275px;
+  min-height: 500px; /* 縦の長さを強制的に確保 */
+  display: flex;     /* 中身の配置用にFlexbox化 */
+  flex-direction: column;
+  justify-content: space-evenly; /* 中身（アイコン）を縦方向に均等配置 */
+  padding: 40px;     /* 内側の余白も30px→40pxへ増量 */
+  background: radial-gradient(circle at top left, #0a0a0a, #000);
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.8), inset 0 0 15px rgba(0, 191, 255, 0.3);
+  border: 2px solid rgba(0, 191, 255, 0.3);
+  transition: 0.4s ease;
+}
+
+/* 各アイテム */
+.flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0px;
+}
+
+.flow-icon {
+  font-size: 40px;
+  color: #ddd;
+  margin-bottom: 6px;
+}
+
+.flow-label {
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.flow-arrow {
+  font-size: 22px;
+  margin: 2px 0;
+  color: #00bfff;
+  line-height: 1;
+}
+
+/* 右側：説明文＋入力欄 */
+.instruction-summary {
+  flex: 1.2;
+  min-width: 500px;
+  min-height: 500px; /* 左側と高さを合わせるために最低高さを指定 */
+  padding: 40px;     /* 内側の余白を増やす */
+  display: flex;     /* 内部要素の縦配置調整用 */
+  flex-direction: column;
+  justify-content: space-between; /* 上（説明）と下（入力）を両端に離す */
+  background: linear-gradient(145deg, #1c1c1c, #111);
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1), inset 0 0 10px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* チェックマーク付きリスト */
+.instruction-summary ul {
+  list-style: none;
+  padding-left: 0;
+  flex: 1; /* 余った縦スペースを全てこのリストが占有する */
+  display: flex; /* リストの中身も整列させる */
+  flex-direction: column;
+  justify-content: center; /* 赤枠エリア内で上下中央に文字を配置 */
+  margin-bottom: 20px; /* 下の入力欄との隙間 */
+  margin-top: 5px;
+}
+
+.instruction-summary li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 4px;
+  color: #ddd;
+  line-height: 2;
+  font-size: 18px;
+  text-align: left;
+}
+
+.instruction-summary li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #00bfff;
+  font-weight: bold;
+}
+
+/* 入力欄ボックス */
+.participant-box {
+  background: #0c0c0c;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+  padding: 10px 15px;
+  margin-top: auto; /* 上の要素が伸びなかった場合でも、強制的に下に配置する保険 */
+  width: 100%;      /* 幅を親要素に合わせる */
+  max-width: 450px;   /* ← ボックスの最大幅を指定 (例: 450px) */
+  margin-left: auto;   /* ← 中央寄せにするため追加 */
+  margin-right: auto;  /* ← 中央寄せにするため追加 */
+  box-sizing: border-box; /* パディングを含めて幅計算 */
+}
+
+/* 入力フィールド配置 */
+.input-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.input-field label {
+  width: 80px;
+  text-align: right;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.input-field input {
+  width: 280px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #1b1b1b;
+  border: 1px solid #444;
+  color: #fff;
+  font-size: 14px;
+  height: auto;
+  transition: 0.2s;
+}
+
+.input-field input:focus {
+  border-color: #00bfff;
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.5);
+}
+
+/* 性別ボタン */
+.gender-buttons {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  align-items: center;
+}
+
+.gender-buttons button {
+  flex: 1;
+  min-width: 60px;
+  background: #333;
+  border: 1px solid #555;
+  padding: 5px;
+  height: auto;
+  font-size: 13px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.gender-buttons button:hover {
+  background: #00bfff;
+}
+
+.gender-buttons button.selected {
+  background: #00bfff;
+  border-color: #00bfff;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 開始ボタン */
+#start-btn {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 15px;
+  border-radius: 8px;
+  background: #00bfff;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+#start-btn:hover:enabled {
+  background: #0099cc;
+}
+
+#start-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+/* === 修正モード関連 === */
+#decision-buttons,
+#test-decision-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* 「回答し直す」ボタンのスタイル */
+button.secondary-btn {
+  background: #555;
+  border: 1px solid #888;
+}
+
+button.secondary-btn:hover {
+  background: #666;
+}
+
+/* 修正項目選択エリア */
+#review-mode-container,
+#test-review-mode-container {
+  background: #1a1a1a;
+  border: 1px solid #00bfff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+#review-mode-container h3,
+#test-review-mode-container h3 {
+  margin-top: 0;
+  color: #fff;
+}
+
+#item-selection-area,
+#test-item-selection-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#item-selection-area button,
+#test-item-selection-area button {
+  background: #444;
+  border: 1px solid #666;
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+}
+
+#item-selection-area button:hover,
+#test-item-selection-area button:hover {
+  background: #00bfff;
+  border-color: #00bfff;
+}
+
+/* 修正コントロールボタンエリア */
+#review-controls,
+#test-review-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+#review-controls button,
+#test-review-controls button {
+  background: #444;
+}
+
+#review-controls button:hover:enabled,
+#test-review-controls button:hover:enabled {
+  background: #666;
+}
+
+#review-controls button#finish-review-btn,
+#test-review-controls button#test-finish-review-btn {
+  background: #00bfff;
+}
+
+#review-controls button#finish-review-btn:hover,
+#test-review-controls button#test-finish-review-btn:hover {
+  background: #0099cc;
+}
+
+/* === 修正モード中のフォームスタイル（修正・統合） === */
+.evaluation-form.review-mode .item-block {
+  opacity: 0.5;
+  /* 修正対象外は薄く、操作不可 */
+  pointer-events: none;
+  transition: opacity 0.3s, background-color 0.3s, border-color 0.3s;
+  background: #222;
+}
+
+/* 修正モード中、選択中の項目(.review-target)は操作可能にし、強調表示 */
+.evaluation-form.review-mode .item-block.review-target {
+  opacity: 1;
+  pointer-events: auto;
+  border: 1px solid #00bfff;
+  background: #2a2a2a;
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.5);
+}
+
+.evaluation-form.review-mode .item-block.review-target input[type="radio"] {
+  pointer-events: auto !important;
+}
+
+.evaluation-form.review-mode .item-block:not(.review-target) input[type="radio"] {
+  pointer-events: none !important;
+}
+
+
+/* === 視覚的評価尺度 (リッカート尺度) === */
+.item-name-label {
+  font-weight: bold;
+  color: #fff;
+  width: 90px;       /* ラベルのための幅を固定 */
+  text-align: right;   /* 文字を右揃えにしてスケールと揃える */
+  flex-shrink: 0;    /* コンテナが縮んでもラベルが潰れないようにする */
+  margin-top: 80px;
+}
+
+.evaluation-form .options {
+  flex: 1;
+}
+
+/* 尺度全体のコンテナ */
+.likert-scale {
+  position: relative;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* 5つの選択肢のラッパー */
+.likert-item-wrapper {
+  display: flex;
+  justify-content: space-between;
+  width: 95%;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 横線 */
+.likert-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 70px;
+  height: 3px;
+  background: #666;
+  z-index: 1;
+}
+
+/* 個々の選択肢 ( <label> ) */
+.likert-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  width: 15%;
+  text-align: center;
+  z-index: 2;
+  min-height: 100px;
+}
+
+/* 選択肢のテキスト */
+.likert-label {
+  font-size: 13px;
+  color: #ddd;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  margin-bottom: 5px;
+  transition: color 0.2s, font-weight 0.2s;
+}
+
+/* 縦線 */
+.likert-tick {
+  width: 3px;
+  height: 50px;
+  background: #666;
+  z-index: 3;
+  transition: background-color 0.2s;
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* カスタムラジオボタン (丸) */
+.likert-radio-custom {
+  width: 22px;
+  height: 22px;
+  background: #1a1a1a;
+  border: 3px solid #00bfff;
+  border-radius: 50%;
+  z-index: 5;
+  transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 元のラジオボタンは透明にして隠す */
+.likert-item input[type="radio"] {
+  opacity: 0;
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: 70px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 6;
+}
+
+/* --- ホバー/選択時のスタイル --- */
+.likert-item:hover .likert-radio-custom {
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+}
+
+.likert-item input[type="radio"]:checked + .likert-label + .likert-tick + .likert-radio-custom {
+  background: #00bfff;
+  border-color: #fff;
+}
+
+.likert-item input[type="radio"]:checked + .likert-label + .likert-tick {
+  background: #00bfff;
+}
+
+.likert-item input[type="radio"]:checked + .likert-label {
+  color: #00bfff;
+  font-weight: bold;
+}
+
+/* ハギンズピッチの説明ボックス内の調整 */
+.instruction-box h3 {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 1.1em;
+}
+
+.instruction-box p {
+  margin-top: 0;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* アイテムブロック内の配置調整 */
+.item-block {
+  position: relative; /* 絶対配置の基準にする */
+}
+
+/* チェックボックスとラベルのラッパー */
+.mark-wrapper {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #333;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  z-index: 10;
+  
+  /* デフォルトでは操作可能 */
+  pointer-events: auto;
+}
+
+/* ★ ロックされた項目（回答済）でもチェックボックスだけは操作可能にする */
+.item-block.locked .mark-wrapper {
+  pointer-events: auto; 
+  opacity: 1; /* ロック時の薄さを解除 */
+}
+
+.review-mark-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.mark-label {
+  font-size: 12px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.review-mark-checkbox:checked + .mark-label {
+  color: #ffeb3b; /* 黄色で強調 */
+  font-weight: bold;
+}
+
+/* チェックが入ったアイテムブロック全体の強調 */
+.item-block.marked-item {
+  border-color: #ffeb3b !important; /* 黄色い枠線 */
+  background: #2b2b20 !important;   /* 少し黄色みがかった背景 */
+}
+
+/* === レビューモード選択画面のボタン強調 === */
+#item-selection-area button.marked-for-review-btn,
+#test-item-selection-area button.marked-for-review-btn {
+  background: #ff4444; /* 赤背景 */
+  border-color: #ff0000;
+  color: #fff;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+#item-selection-area button.marked-for-review-btn:hover,
+#test-item-selection-area button.marked-for-review-btn:hover {
+  background: #cc0000;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+}
+
+/* === 修正済み項目のボタンスタイル (緑色) === */
+#item-selection-area button.reviewed-item-btn,
+#test-item-selection-area button.reviewed-item-btn {
+  background: #28a745; /* 緑色 */
+  border-color: #28a745;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+}
+
+#item-selection-area button.reviewed-item-btn:hover,
+#test-item-selection-area button.reviewed-item-btn:hover {
+  background: #218838;
+}
+
+/* === キャンセルボタン (グレー/赤系) === */
+button.cancel-btn {
+  background: #6c757d; /* グレー */
+  border: 1px solid #6c757d;
+  color: #fff;
+}
+
+button.cancel-btn:hover {
+  background: #5a6268;
+}
+
+/* 修正モード自体のキャンセルボタン（グリッドの下に配置など） */
+.cancel-mode-btn {
+  display: block;
+  margin: 15px auto 0;
+  background: transparent;
+  border: 1px solid #888;
+  color: #aaa;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.cancel-mode-btn:hover {
+  background: #333;
+  color: #fff;
+  border-color: #fff;
+}
